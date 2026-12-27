@@ -3,6 +3,9 @@ window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.ml = {
   appName: 'റുഖ്സതി',
   ui: {
+    vgSchool: 'സ്കൂളിനെക്കുറിച്ച്',
+    vgLessons: 'ഡ്രൈവിംഗ് പാഠങ്ങൾ',
+    vgRules: 'ട്രാഫിക് മുൻഗണനയുടെ 11 നിയമങ്ങൾ',
     videos: 'വീഡിയോകൾ',
     videosIntro: 'സ്കൂളിന്റെ പരിശീലന വീഡിയോകൾ. ക്രമത്തിൽ കാണുക. ഇവയ്ക്ക് ഇന്റർനെറ്റ് വേണം.',
     watched: 'കണ്ടു',

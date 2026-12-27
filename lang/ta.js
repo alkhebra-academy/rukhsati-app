@@ -3,6 +3,9 @@ window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.ta = {
   appName: 'ருக்சதி',
   ui: {
+    vgSchool: 'பள்ளியைப் பற்றி',
+    vgLessons: 'ஓட்டுநர் பாடங்கள்',
+    vgRules: 'போக்குவரத்து முன்னுரிமையின் 11 விதிகள்',
     videos: 'வீடியோக்கள்',
     videosIntro: 'பள்ளியின் பயிற்சி வீடியோக்கள். வரிசைப்படி பாருங்கள். இவற்றுக்கு இணையம் தேவை.',
     watched: 'பார்த்தது',

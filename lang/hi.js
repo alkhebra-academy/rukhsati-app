@@ -3,6 +3,9 @@ window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.hi = {
   appName: 'रुख़सती',
   ui: {
+    vgSchool: 'स्कूल के बारे में',
+    vgLessons: 'ड्राइविंग के पाठ',
+    vgRules: 'ट्रैफ़िक प्राथमिकता के 11 नियम',
     videos: 'वीडियो',
     videosIntro: 'स्कूल के ट्रेनिंग वीडियो। इन्हें क्रम से देखें। इनके लिए इंटरनेट चाहिए।',
     watched: 'देख लिया',

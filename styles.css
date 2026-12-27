@@ -83,3 +83,4 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding-top:8px}
 .vid.seen .num{background:#2e7d32;color:#fff}
 .vid video{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;display:block}
 .vid p{margin:8px 0 0}
+.vgroup{margin:22px 4px 10px;font-size:1.15rem;color:var(--gold)}

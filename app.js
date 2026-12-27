@@ -21,7 +21,7 @@
       assessIntroSrv: 'Results of the assessment tests given by your supervisor. Your school records them, and they appear here.', srvWait: 'Your school still needs to confirm your registration. Your results will appear here after that.', srvNo: 'Your school could not confirm your details. Check your school admission number in My details, or contact your school.', srvOff: 'Could not reach your school. Check your internet connection and try again.', srvRefresh: 'Refresh', srvAt: 'Updated {time}', srvPending: 'Saved on this phone. It will be sent to your school when you are online.',
       progressLine: '{done} of {total} questions answered correctly', examIntro: '{n} questions, mixed from all topics. You see the answers at the end.', passNeed: 'To pass you need {score}.', fbStar: '{n} out of 5',
       tagline: 'Practise for the Qatar driving theory test', home: 'Home', practice: 'Practice', exam: 'Mock exam',
-      lessons: 'My lessons', videos: 'Videos', videosIntro: 'Training videos from the school. Watch them in order. They need the internet.', watched: 'Watched', vidCount: '{done} of {total} watched', vidOffline: 'You are offline. Videos need the internet.', premium: 'Full access', language: 'Language',
+      lessons: 'My lessons', videos: 'Videos', videosIntro: 'Training videos from the school. Watch them in order. They need the internet.', watched: 'Watched', vidCount: '{done} of {total} watched', vidOffline: 'You are offline. Videos need the internet.', vgSchool: 'About the school', vgLessons: 'Driving lessons', vgRules: 'The 11 rules of traffic priority', premium: 'Full access', language: 'Language',
       progress: 'Your progress',
       lastExam: 'Last mock exam', noExam: 'No mock exam taken yet', passed: 'Passed', failed: 'Not passed',
       start: 'Start', questions: 'questions', free: 'free', locked: 'Locked', weak: 'My mistakes',
@@ -51,7 +51,7 @@
       assessIntroSrv: 'نتائج الاختبارات التقييمية التي يجريها لك المشرف. تسجّلها مدرستك وتظهر هنا.', srvWait: 'لم تؤكد مدرستك تسجيلك بعد. ستظهر نتائجك هنا بعد التأكيد.', srvNo: 'لم تتمكن مدرستك من تأكيد بياناتك. تحقّق من رقم التسجيل بالمدرسة في «بياناتي» أو تواصل مع مدرستك.', srvOff: 'تعذّر الاتصال بمدرستك. تحقّق من اتصال الإنترنت وحاول مرة أخرى.', srvRefresh: 'تحديث', srvAt: 'آخر تحديث {time}', srvPending: 'تم الحفظ على هذا الهاتف، وسيُرسل إلى مدرستك عند اتصالك بالإنترنت.',
       progressLine: '{done} من {total} سؤالاً أجبت عنه بشكل صحيح', examIntro: '{n} سؤالاً متنوعاً من جميع المواضيع. تظهر الإجابات في النهاية.', passNeed: 'للنجاح تحتاج إلى {score}.', fbStar: '{n} من 5',
       tagline: 'تدرّب على الاختبار النظري لرخصة القيادة في قطر', home: 'الرئيسية', practice: 'تدريب', exam: 'اختبار تجريبي',
-      lessons: 'دروسي', videos: 'فيديوهات', videosIntro: 'فيديوهات تدريبية من المدرسة. شاهدها بالترتيب. تحتاج إلى الإنترنت.', watched: 'تمت المشاهدة', vidCount: 'شاهدت {done} من {total}', vidOffline: 'أنت غير متصل بالإنترنت. الفيديوهات تحتاج إلى الإنترنت.', premium: 'الوصول الكامل', language: 'اللغة',
+      lessons: 'دروسي', videos: 'فيديوهات', videosIntro: 'فيديوهات تدريبية من المدرسة. شاهدها بالترتيب. تحتاج إلى الإنترنت.', watched: 'تمت المشاهدة', vidCount: 'شاهدت {done} من {total}', vidOffline: 'أنت غير متصل بالإنترنت. الفيديوهات تحتاج إلى الإنترنت.', vgSchool: 'عن المدرسة', vgLessons: 'دروس القيادة', vgRules: 'القواعد والأولويات المرورية الإحدى عشرة', premium: 'الوصول الكامل', language: 'اللغة',
       progress: 'تقدمك',
       lastExam: 'آخر اختبار تجريبي', noExam: 'لم تجرِ أي اختبار تجريبي بعد', passed: 'ناجح', failed: 'لم تنجح',
       start: 'ابدأ', questions: 'سؤالاً', free: 'مجاني', locked: 'مقفل', weak: 'أخطائي',
@@ -492,12 +492,16 @@
     return '<section class="card"><h2>' + t('videos') + '</h2><p class="muted">' + t('videosIntro') + '</p>' +
       (navigator.onLine === false ? '<p class="pill no" id="vidOffline">' + t('vidOffline') + '</p>' : '') +
       '<p id="vidCount">' + t('vidCount').replace('{done}', '<strong>' + done + '</strong>').replace('{total}', vs.length) + '</p></section>' +
-      '<ol class="videos">' + vs.map(function (v, i) {
-        var w = seen.indexOf(v.id) >= 0;
-        return '<li class="card vid' + (w ? ' seen' : '') + '" data-vid="' + esc(v.id) + '"><h3><span class="num">' + (i + 1) + '</span><bdi>' + esc(L(v.title)) + '</bdi></h3>' +
-          '<video controls playsinline preload="none" poster="videos/' + esc(v.id) + '.jpg" src="videos/' + esc(v.id) + '.mp4"></video>' +
-          '<p class="muted"><bdi>' + fmtLen(v.secs) + '</bdi>' + (w ? ' · <span class="pill ok">' + t('watched') + '</span>' : '') + '</p></li>';
-      }).join('') + '</ol>';
+      [['school', 'vgSchool'], ['lessons', 'vgLessons'], ['rules', 'vgRules']].map(function (g) {
+        var list = vs.filter(function (v) { return (v.group || 'school') === g[0]; });
+        if (!list.length) return '';
+        return '<h2 class="vgroup">' + t(g[1]) + '</h2><ol class="videos" data-group="' + g[0] + '">' + list.map(function (v, i) {
+          var w = seen.indexOf(v.id) >= 0;
+          return '<li class="card vid' + (w ? ' seen' : '') + '" data-vid="' + esc(v.id) + '"><h3><span class="num">' + (i + 1) + '</span><bdi>' + esc(L(v.title)) + '</bdi></h3>' +
+            '<video controls playsinline preload="none" poster="videos/' + esc(v.id) + '.jpg" src="videos/' + esc(v.id) + '.mp4"></video>' +
+            '<p class="muted"><bdi>' + fmtLen(v.secs) + '</bdi>' + (w ? ' · <span class="pill ok">' + t('watched') + '</span>' : '') + '</p></li>';
+        }).join('') + '</ol>';
+      }).join('');
   }
 
   function viewPremium() {

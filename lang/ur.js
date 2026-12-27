@@ -3,6 +3,9 @@ window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.ur = {
   appName: 'رخصتی',
   ui: {
+    vgSchool: 'اسکول کے بارے میں',
+    vgLessons: 'ڈرائیونگ کے اسباق',
+    vgRules: 'ٹریفک ترجیح کے 11 اصول',
     videos: 'ویڈیوز',
     videosIntro: 'اسکول کی تربیتی ویڈیوز۔ انہیں ترتیب سے دیکھیں۔ ان کے لیے انٹرنیٹ ضروری ہے۔',
     watched: 'دیکھ لی',
