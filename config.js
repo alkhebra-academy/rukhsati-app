@@ -13,6 +13,21 @@ window.APP_CONFIG = {
   // Time limit for the mock exam, in minutes; the exam ends by itself when it runs out. 0: no limit.
   // The official limit is not published either; change it to match the real test at your school.
   examMinutes: 40,
+  // Training videos, in the order learners should watch them. Each file is videos/<id>.mp4 with a picture videos/<id>.jpg.
+  // Videos need the internet; they are not saved for offline use.
+  videos: [
+    { id: 'welcome', secs: 45, title: { en: 'Welcome to Al Khebra Driving Academy', ar: 'مرحباً بك في أكاديمية الخبرة لتعليم القيادة' } },
+    { id: 'journey', secs: 204, title: { en: 'Your learning journey', ar: 'رحلتك التعليمية' } },
+    { id: 'stages', secs: 256, title: { en: 'Training stages', ar: 'مراحل التدريب' } },
+    { id: 'vehicle', secs: 117, title: { en: 'Getting to know the vehicle', ar: 'التعرّف على السيارة' } },
+    { id: 'cockpit-drill', secs: 166, title: { en: 'Cockpit drill: before you drive', ar: 'تجهيزات ما قبل القيادة (Cockpit Drill)' } },
+    { id: 'controls-upper', secs: 216, title: { en: 'Driver controls: upper part', ar: 'أدوات التحكم: الجزء العلوي' } },
+    { id: 'controls-lower', secs: 147, title: { en: 'Driver controls: lower part', ar: 'أدوات التحكم: الجزء السفلي' } },
+    { id: 'pedals-automatic', secs: 133, title: { en: 'Foot pedals and gear selector: automatic', ar: 'الدواسات وناقل الحركة: أوتوماتيك' } },
+    { id: 'pedals-manual', secs: 212, title: { en: 'Foot pedals and gear selector: manual', ar: 'الدواسات وناقل الحركة: عادي (يدوي)' } },
+    { id: 'traffic-lights', secs: 89, title: { en: 'Traffic lights', ar: 'الإشارات الضوئية' } },
+    { id: 'roundabouts', secs: 196, title: { en: 'Approaching and negotiating roundabouts', ar: 'الاقتراب من الدوّارات والتعامل معها' } }
+  ],
   // How many questions per category are free.
   freePerCategory: 4,
   // Where a learner buys an access code (a payment link, a WhatsApp link, your site).

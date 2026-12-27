@@ -21,7 +21,7 @@
       assessIntroSrv: 'Results of the assessment tests given by your supervisor. Your school records them, and they appear here.', srvWait: 'Your school still needs to confirm your registration. Your results will appear here after that.', srvNo: 'Your school could not confirm your details. Check your school admission number in My details, or contact your school.', srvOff: 'Could not reach your school. Check your internet connection and try again.', srvRefresh: 'Refresh', srvAt: 'Updated {time}', srvPending: 'Saved on this phone. It will be sent to your school when you are online.',
       progressLine: '{done} of {total} questions answered correctly', examIntro: '{n} questions, mixed from all topics. You see the answers at the end.', passNeed: 'To pass you need {score}.', fbStar: '{n} out of 5',
       tagline: 'Practise for the Qatar driving theory test', home: 'Home', practice: 'Practice', exam: 'Mock exam',
-      lessons: 'My lessons', premium: 'Full access', language: 'Language',
+      lessons: 'My lessons', videos: 'Videos', videosIntro: 'Training videos from the school. Watch them in order. They need the internet.', watched: 'Watched', vidCount: '{done} of {total} watched', vidOffline: 'You are offline. Videos need the internet.', premium: 'Full access', language: 'Language',
       progress: 'Your progress',
       lastExam: 'Last mock exam', noExam: 'No mock exam taken yet', passed: 'Passed', failed: 'Not passed',
       start: 'Start', questions: 'questions', free: 'free', locked: 'Locked', weak: 'My mistakes',
@@ -30,7 +30,7 @@
       rightAnswer: 'Correct answer', result: 'Result', score: 'Score', again: 'Try again', backHome: 'Back to home',
      
       examNote: 'The official test format is not published by the authorities. These numbers are the commonly reported ones.',
-      startExam: 'Start mock exam', time: 'Time', examTimeLimit: 'Time limit: {min} minutes. The exam ends by itself when the time is up.', timeLeft: 'Time left', timeUp: 'Time is up. Your exam was marked with the answers you gave.', notAnswered: 'Not answered', newResultTitle: 'New assessment result', newResultText: 'New results from your supervisor: {n}', seeResult: 'See the result', newPill: 'New', review: 'Questions to review', allRight: 'Every answer was correct.',
+      certBtn: 'Download certificate', certDone: 'The certificate was downloaded.', startExam: 'Start mock exam', time: 'Time', examTimeLimit: 'Time limit: {min} minutes. The exam ends by itself when the time is up.', timeLeft: 'Time left', timeUp: 'Time is up. Your exam was marked with the answers you gave.', notAnswered: 'Not answered', newResultTitle: 'New assessment result', newResultText: 'New results from your supervisor: {n}', seeResult: 'See the result', newPill: 'New', review: 'Questions to review', allRight: 'Every answer was correct.',
       yourAnswer: 'Your answer', quit: 'Quit',
       lessonsIntro: 'Keep a record of your driving lessons.', date: 'Date', minutes: 'Minutes', instructor: 'Instructor',
       notes: 'Notes', add: 'Add lesson', del: 'Delete', totalHours: 'Total training', hours: 'h', min: 'min',
@@ -51,7 +51,7 @@
       assessIntroSrv: 'نتائج الاختبارات التقييمية التي يجريها لك المشرف. تسجّلها مدرستك وتظهر هنا.', srvWait: 'لم تؤكد مدرستك تسجيلك بعد. ستظهر نتائجك هنا بعد التأكيد.', srvNo: 'لم تتمكن مدرستك من تأكيد بياناتك. تحقّق من رقم التسجيل بالمدرسة في «بياناتي» أو تواصل مع مدرستك.', srvOff: 'تعذّر الاتصال بمدرستك. تحقّق من اتصال الإنترنت وحاول مرة أخرى.', srvRefresh: 'تحديث', srvAt: 'آخر تحديث {time}', srvPending: 'تم الحفظ على هذا الهاتف، وسيُرسل إلى مدرستك عند اتصالك بالإنترنت.',
       progressLine: '{done} من {total} سؤالاً أجبت عنه بشكل صحيح', examIntro: '{n} سؤالاً متنوعاً من جميع المواضيع. تظهر الإجابات في النهاية.', passNeed: 'للنجاح تحتاج إلى {score}.', fbStar: '{n} من 5',
       tagline: 'تدرّب على الاختبار النظري لرخصة القيادة في قطر', home: 'الرئيسية', practice: 'تدريب', exam: 'اختبار تجريبي',
-      lessons: 'دروسي', premium: 'الوصول الكامل', language: 'اللغة',
+      lessons: 'دروسي', videos: 'فيديوهات', videosIntro: 'فيديوهات تدريبية من المدرسة. شاهدها بالترتيب. تحتاج إلى الإنترنت.', watched: 'تمت المشاهدة', vidCount: 'شاهدت {done} من {total}', vidOffline: 'أنت غير متصل بالإنترنت. الفيديوهات تحتاج إلى الإنترنت.', premium: 'الوصول الكامل', language: 'اللغة',
       progress: 'تقدمك',
       lastExam: 'آخر اختبار تجريبي', noExam: 'لم تجرِ أي اختبار تجريبي بعد', passed: 'ناجح', failed: 'لم تنجح',
       start: 'ابدأ', questions: 'سؤالاً', free: 'مجاني', locked: 'مقفل', weak: 'أخطائي',
@@ -60,7 +60,7 @@
       rightAnswer: 'الإجابة الصحيحة', result: 'النتيجة', score: 'الدرجة', again: 'حاول مرة أخرى', backHome: 'العودة إلى الرئيسية',
      
       examNote: 'الجهات الرسمية لا تنشر صيغة الاختبار. هذه الأرقام هي المتداولة.',
-      startExam: 'ابدأ الاختبار التجريبي', time: 'الوقت', examTimeLimit: 'الوقت المحدد: {min} دقيقة. ينتهي الاختبار تلقائياً عند انتهاء الوقت.', timeLeft: 'الوقت المتبقي', timeUp: 'انتهى الوقت. تم تصحيح اختبارك بالإجابات التي اخترتها.', notAnswered: 'لم تُجب', newResultTitle: 'نتيجة تقييم جديدة', newResultText: 'نتائج جديدة من المشرف: {n}', seeResult: 'اعرض النتيجة', newPill: 'جديد', review: 'أسئلة للمراجعة', allRight: 'جميع إجاباتك صحيحة.',
+      certBtn: 'تحميل الشهادة', certDone: 'تم تنزيل الشهادة.', startExam: 'ابدأ الاختبار التجريبي', time: 'الوقت', examTimeLimit: 'الوقت المحدد: {min} دقيقة. ينتهي الاختبار تلقائياً عند انتهاء الوقت.', timeLeft: 'الوقت المتبقي', timeUp: 'انتهى الوقت. تم تصحيح اختبارك بالإجابات التي اخترتها.', notAnswered: 'لم تُجب', newResultTitle: 'نتيجة تقييم جديدة', newResultText: 'نتائج جديدة من المشرف: {n}', seeResult: 'اعرض النتيجة', newPill: 'جديد', review: 'أسئلة للمراجعة', allRight: 'جميع إجاباتك صحيحة.',
       yourAnswer: 'إجابتك', quit: 'خروج',
       lessonsIntro: 'سجّل دروس القيادة التي أخذتها.', date: 'التاريخ', minutes: 'الدقائق', instructor: 'المدرب',
       notes: 'ملاحظات', add: 'أضف درساً', del: 'حذف', totalHours: 'إجمالي التدريب', hours: 'س', min: 'د',
@@ -100,7 +100,7 @@
   function L(obj) { return obj && (obj[S.lang] !== undefined ? obj[S.lang] : obj.en); }
 
   /* ---------- state ---------- */
-  function fresh() { return { lang: 'ar', stats: {}, exams: [], lessons: [], assessments: [], feedback: null, profile: null, unlock: '', server: null, seen: null }; }
+  function fresh() { return { lang: 'ar', stats: {}, exams: [], lessons: [], assessments: [], feedback: null, profile: null, unlock: '', server: null, seen: null, watched: [] }; }
   function load() {
     try {
       var s = JSON.parse(localStorage.getItem(KEY));
@@ -115,6 +115,7 @@
       if (s.feedback && typeof s.feedback === 'object') f.feedback = { rating: Number(s.feedback.rating) || 0, text: String(s.feedback.text || '') };
       if (typeof s.unlock === 'string') f.unlock = s.unlock;
       if (Array.isArray(s.seen)) f.seen = s.seen.map(String).slice(-1000);   // assessment results the learner has already looked at
+      if (Array.isArray(s.watched)) f.watched = s.watched.map(String).slice(0, 200);   // training videos watched
       if (s.server && typeof s.server === 'object') f.server = { key: /^[a-f0-9]{64}$/.test(s.server.key) ? s.server.key : '', status: String(s.server.status || ''), dirty: !!s.server.dirty, at: String(s.server.at || '') };
       return f;
     } catch (e) { return fresh(); }
@@ -271,7 +272,7 @@
 
   /* ---------- views ---------- */
   function header(route) {
-    var tabs = [['home', t('home')], ['practice', t('practice')], ['exam', t('exam')], ['lessons', t('lessons')], ['assess', t('assess')]].concat(CFG.paywall ? [['premium', t('premium')]] : []);
+    var tabs = [['home', t('home')], ['practice', t('practice')], ['exam', t('exam')], ['videos', t('videos')], ['lessons', t('lessons')], ['assess', t('assess')]].concat(CFG.paywall ? [['premium', t('premium')]] : []);
     return '<header class="top"><div class="brand"><span class="logo" role="img" aria-label="' + esc(L(CFG.school)) + '"></span><span class="names"><span>' + esc(L(CFG.appName)) + '</span><span class="school">' + esc(L(CFG.school)) + '</span></span></div>' +
       '<div class="tools">' + (S.profile ? '<a class="btn ghost fb' + (route === 'feedback' ? ' on' : '') + '" id="fbBtn" href="#feedback">' + FB_ICON + '<span>' + t('feedback') + '</span></a>' : '') +
       '<label class="langpick"><span class="sr">' + t('language') + '</span><select id="langSel" aria-label="' + t('language') + '">' + LANGS.filter(function (l) { return T[l.code]; }).map(function (l) {
@@ -455,6 +456,7 @@
       }).join('') + '</ol>' : '<p>' + t('allRight') + '</p>';
       return '<section class="card"><div class="center"><h2>' + t('result') + '</h2><p><span class="pill ' + (pass ? 'ok' : 'no') + '" id="examVerdict">' + (pass ? t('passed') : t('failed')) + '</span></p>' +
         (s.timeUp ? '<p class="msg no" id="timeUp">' + t('timeUp') + '</p>' : '') + '<p class="score" id="score">' + frac(sc, s.items.length) + '</p><p class="muted">' + t('time') + ' ' + fmtTime(s.secs) + '</p>' +
+        (pass && S.profile ? '<p><button class="btn" data-act="cert" id="certBtn">⬇ ' + t('certBtn') + '</button></p><p class="ok-t" id="certMsg" hidden>' + t('certDone') + '</p>' : '') +
         '<button class="btn" data-act="exam">' + t('again') + '</button> <a class="btn ghost" href="#home">' + t('backHome') + '</a></div>' + rev + '</section>';
     }
     var it = s.items[s.i];
@@ -483,6 +485,21 @@
       (rows ? '<ul class="list" id="lessonList">' + rows + '</ul>' : '<p class="muted">' + t('noLessons') + '</p>') + '</section>';
   }
 
+  function fmtLen(n) { return Math.floor(n / 60) + ':' + ('0' + (n % 60)).slice(-2); }
+  function viewVideos() {
+    var vs = CFG.videos || [], seen = S.watched || [];
+    var done = vs.filter(function (v) { return seen.indexOf(v.id) >= 0; }).length;
+    return '<section class="card"><h2>' + t('videos') + '</h2><p class="muted">' + t('videosIntro') + '</p>' +
+      (navigator.onLine === false ? '<p class="pill no" id="vidOffline">' + t('vidOffline') + '</p>' : '') +
+      '<p id="vidCount">' + t('vidCount').replace('{done}', '<strong>' + done + '</strong>').replace('{total}', vs.length) + '</p></section>' +
+      '<ol class="videos">' + vs.map(function (v, i) {
+        var w = seen.indexOf(v.id) >= 0;
+        return '<li class="card vid' + (w ? ' seen' : '') + '" data-vid="' + esc(v.id) + '"><h3><span class="num">' + (i + 1) + '</span><bdi>' + esc(L(v.title)) + '</bdi></h3>' +
+          '<video controls playsinline preload="none" poster="videos/' + esc(v.id) + '.jpg" src="videos/' + esc(v.id) + '.mp4"></video>' +
+          '<p class="muted"><bdi>' + fmtLen(v.secs) + '</bdi>' + (w ? ' · <span class="pill ok">' + t('watched') + '</span>' : '') + '</p></li>';
+      }).join('') + '</ol>';
+  }
+
   function viewPremium() {
     if (unlocked()) return '<section class="card center"><h2>' + t('premium') + '</h2><p><span class="pill ok" id="premState">' + t('premiumOn') + '</span></p></section>';
     var price = L(CFG.price);
@@ -495,7 +512,7 @@
   }
 
   /* ---------- render & routing ---------- */
-  var ROUTES = { home: viewHome, practice: viewPractice, exam: viewExam, lessons: viewLessons, assess: viewAssess, feedback: viewFeedback, profile: viewProfile, premium: viewPremium };
+  var ROUTES = { home: viewHome, practice: viewPractice, exam: viewExam, videos: viewVideos, lessons: viewLessons, assess: viewAssess, feedback: viewFeedback, profile: viewProfile, premium: viewPremium };
   function route() { var r = location.hash.replace('#', ''); if (r === 'premium' && !CFG.paywall) return 'home'; return ROUTES[r] || r === 'quiz' ? r : 'home'; }
   function render() {
     var r = route();
@@ -534,7 +551,71 @@
     if (S.exams.length > 50) S.exams = S.exams.slice(-50);
     save();
   }
+
+  /* Practice certificate: drawn on a canvas (so Arabic names are shaped by the browser) and saved as a one-page A4 PDF.
+     Works offline: no libraries; the logo comes from the page's own stylesheet. */
+  function certificate(sc, total, date, done) {
+    var W = 2339, H = 1654, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var c = cv.getContext('2d'), F = 'system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif';
+    var txt = function (s, x, y, size, color, weight, dir) { c.font = (weight || 400) + ' ' + size + 'px ' + F; c.fillStyle = color || '#1c1c1c'; c.textAlign = 'center'; c.direction = dir || 'inherit'; c.fillText(s, x, y); };
+    var draw = function (logo) {
+      c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H);
+      c.fillStyle = '#1c1c1c'; c.fillRect(0, 0, W, 60); c.fillRect(0, H - 60, W, 60);
+      c.fillStyle = '#faab44'; c.fillRect(0, 60, W, 14); c.fillRect(0, H - 74, W, 14);
+      c.strokeStyle = '#faab44'; c.lineWidth = 6; c.strokeRect(90, 140, W - 180, H - 280);
+      if (logo) c.drawImage(logo, W / 2 - 110, 190, 220, 220);
+      txt(CFG.school.ar, W / 2, 480, 54, '#1c1c1c', 700, 'rtl');
+      txt(CFG.school.en, W / 2, 545, 42, '#555', 600, 'ltr');
+      txt('شهادة اجتياز الاختبار النظري التجريبي', W / 2, 670, 72, '#1c1c1c', 700, 'rtl');
+      txt('Mock Theory Exam: Practice Certificate', W / 2, 745, 50, '#8a5a12', 600, 'ltr');
+      txt(S.profile.name, W / 2, 900, 96, '#1c1c1c', 700);
+      c.fillStyle = '#faab44'; c.fillRect(W / 2 - 500, 935, 1000, 6);
+      [['رقم التسجيل بالمدرسة', 'School admission number', S.profile.regNo], ['الدرجة', 'Score', sc + ' / ' + total], ['التاريخ', 'Date', date]].forEach(function (b, i) {
+        var x = W / 2 + (1 - i) * 620;   // right to left: admission number, score, date
+        txt(b[0], x, 1015, 38, '#333', 600, 'rtl'); txt(b[1], x, 1062, 32, '#666', 400, 'ltr'); txt(b[2], x, 1140, 56, '#1c1c1c', 700, 'ltr');
+      });
+      txt('هذه شهادة تدريبية من تطبيق ' + CFG.appName.ar + ' لاختبار تجريبي، وليست رخصة قيادة ولا نتيجة امتحان رسمي.', W / 2, 1290, 36, '#555', 400, 'rtl');
+      txt('This is a practice certificate from the ' + CFG.appName.en + ' app for a mock exam. It is not a driving licence or an official test result.', W / 2, 1345, 34, '#555', 400, 'ltr');
+      var jpg = atob(cv.toDataURL('image/jpeg', 0.9).split(',')[1]), img = new Uint8Array(jpg.length);
+      for (var i = 0; i < jpg.length; i++) img[i] = jpg.charCodeAt(i);
+      done(pdfWithImage(img, W, H));
+    };
+    var m = /url\(["']?(data:image\/[^"')]+)["']?\)/.exec(getComputedStyle(document.querySelector('.logo') || document.body).backgroundImage || '');
+    if (!m) return draw(null);
+    var im = new Image(); im.onload = function () { draw(im); }; im.onerror = function () { draw(null); }; im.src = m[1];
+  }
+  function pdfWithImage(img, w, h) {
+    var enc = function (s) { var b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 255; return b; };
+    var content = 'q 842 0 0 595 0 0 cm /Im0 Do Q';
+    var objs = [
+      enc('<< /Type /Catalog /Pages 2 0 R >>'),
+      enc('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'),
+      enc('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>'),
+      [enc('<< /Type /XObject /Subtype /Image /Width ' + w + ' /Height ' + h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + img.length + ' >>\nstream\n'), img, enc('\nendstream')],
+      enc('<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream')];
+    var parts = [enc('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n')], pos = parts[0].length, offs = [];
+    objs.forEach(function (o, i) {
+      offs.push(pos);
+      var seg = [enc((i + 1) + ' 0 obj\n')].concat(o instanceof Uint8Array ? [o] : o, [enc('\nendobj\n')]);
+      seg.forEach(function (b) { parts.push(b); pos += b.length; });
+    });
+    var xref = 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n' + offs.map(function (o) { return ('000000000' + o).slice(-10) + ' 00000 n \n'; }).join('') +
+      'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + pos + '\n%%EOF\n';
+    parts.push(enc(xref));
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+
   var actions = {
+    cert: function (el) {
+      var s = session; if (!s || !s.done || !S.profile) return;
+      var sc = scoreOf(s), date = new Date().toISOString().slice(0, 10); el.disabled = true;
+      certificate(sc, s.items.length, date, function (blob) {
+        var url = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = url; a.download = 'rukhsati-certificate-' + String(S.profile.regNo).replace(/[^\w-]+/g, '_') + '-' + date + '.pdf';
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+        el.disabled = false; var m = document.getElementById('certMsg'); if (m) m.hidden = false;
+      });
+    },
     reset: function () { askReset = true; render(); },
     resetNo: function () { askReset = false; render(); },
     resetYes: function () {
@@ -616,6 +697,23 @@
       save(); render();
     }
   };
+
+  document.addEventListener('timeupdate', function (ev) {
+    var v = ev.target, li = v.closest && v.closest('[data-vid]');
+    if (!li || !v.duration || v.currentTime < v.duration * 0.9) return;
+    var id = li.getAttribute('data-vid');
+    if (!S.watched) S.watched = [];
+    if (S.watched.indexOf(id) >= 0) return;
+    S.watched.push(id); save();
+    li.classList.add('seen');
+    var c = document.getElementById('vidCount'), vs = CFG.videos || [];
+    if (c) c.innerHTML = t('vidCount').replace('{done}', '<strong>' + vs.filter(function (x) { return S.watched.indexOf(x.id) >= 0; }).length + '</strong>').replace('{total}', vs.length);
+    var m = li.querySelector('.muted'); if (m && !m.querySelector('.pill')) m.insertAdjacentHTML('beforeend', ' · <span class="pill ok">' + t('watched') + '</span>');
+  }, true);
+  document.addEventListener('play', function (ev) {
+    // one video at a time
+    document.querySelectorAll('video').forEach(function (o) { if (o !== ev.target) o.pause(); });
+  }, true);
 
   document.addEventListener('click', function (ev) {
     var el = ev.target.closest ? ev.target.closest('[data-act]') : null;
