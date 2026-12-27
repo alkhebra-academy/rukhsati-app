@@ -69,8 +69,7 @@ window.APP_CONFIG = {
   feedbackWhatsApp: '97471019152',   // Birkat branch
   // School branches shown on the home screen, each with call and WhatsApp buttons.
   branches: [
-    { name: { en: 'Birkat Al Awamer branch', ar: 'فرع بركة العوامر' }, phone: '97471019152' },
-    { name: { en: 'Ain Khaled branch', ar: 'فرع عين خالد' }, phone: '97430395188' }
+    { name: { en: 'Birkat Al Awamer branch', ar: 'فرع بركة العوامر' }, phone: '97471019152' }
   ],
   // Price text shown on the upgrade screen, e.g. { en: 'QAR 25 one-time', ar: '25 ريال مرة واحدة' }.
   price: { en: '', ar: '' },
