@@ -77,5 +77,14 @@ window.APP_CONFIG = {
   // The learner API web app address (…/exec) from server/README.md. When set, learners' details go to
   // your school's Google Sheet, supervisors enter results in the supervisor portal, and the results show
   // in the app. Leave empty for the offline version (supervisor codes on the learner's phone).
-  serverUrl: 'https://script.google.com/macros/s/AKfycbz0HaCB4W4KUMObYT_2LrIqtAR4zMManusooZJNVWTpdobnSUAQUCx5Nn2M1XxtNTbb/exec'
+  serverUrl: 'https://script.google.com/macros/s/AKfycbz0HaCB4W4KUMObYT_2LrIqtAR4zMManusooZJNVWTpdobnSUAQUCx5Nn2M1XxtNTbb/exec',
+  // Lesson booking (only with serverUrl). Learners ask for a day and a time of day; staff confirm the
+  // exact time in the supervisor portal. Keep bookingClosedDays the same as BOOKING.closedDays in server/Shared.gs.
+  bookingClosedDays: [5],   // 0 Sunday … 5 Friday, 6 Saturday: days the school takes no lessons
+  bookingMaxDays: 30,       // how far ahead a learner may ask
+  bookingSlots: [
+    { id: 'morning', label: { en: 'Morning (7–11)', ar: 'صباحاً (7–11)', ur: 'صبح (7–11)', hi: 'सुबह (7–11)', ml: 'രാവിലെ (7–11)', ta: 'காலை (7–11)' } },
+    { id: 'afternoon', label: { en: 'Afternoon (12–4)', ar: 'ظهراً (12–4)', ur: 'دوپہر (12–4)', hi: 'दोपहर (12–4)', ml: 'ഉച്ച (12–4)', ta: 'மதியம் (12–4)' } },
+    { id: 'evening', label: { en: 'Evening (4–9)', ar: 'مساءً (4–9)', ur: 'شام (4–9)', hi: 'शाम (4–9)', ml: 'വൈകുന്നേരം (4–9)', ta: 'மாலை (4–9)' } }
+  ]
 };

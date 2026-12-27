@@ -84,3 +84,4 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding-top:8px}
 .vid video{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;display:block}
 .vid p{margin:8px 0 0}
 .vgroup{margin:22px 4px 10px;font-size:1.15rem;color:var(--gold)}
+#bookCard h3{font-size:1rem;margin:18px 0 4px}#bookCard .bat{font-weight:700;color:var(--ok)}#bookCard .list li .pill{font-size:.8rem;padding:1px 10px}

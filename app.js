@@ -9,7 +9,8 @@
   var LANGS = [
     { code: 'ar', name: 'العربية', dir: 'rtl' }, { code: 'en', name: 'English', dir: 'ltr' },
     { code: 'ur', name: 'اردو', dir: 'rtl' }, { code: 'hi', name: 'हिन्दी', dir: 'ltr' },
-    { code: 'ml', name: 'മലയാളം', dir: 'ltr' }, { code: 'ta', name: 'தமிழ்', dir: 'ltr' }
+    { code: 'ml', name: 'മലയാളം', dir: 'ltr' }, { code: 'ta', name: 'தமிழ்', dir: 'ltr' },
+    { code: 'bn', name: 'বাংলা', dir: 'ltr' }, { code: 'ne', name: 'नेपाली', dir: 'ltr' }, { code: 'tl', name: 'Filipino', dir: 'ltr' }
   ];
   function langInfo(code) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === code) return LANGS[i]; return null; }
   var QUIZ_LEN = 10;
@@ -30,7 +31,7 @@
       rightAnswer: 'Correct answer', result: 'Result', score: 'Score', again: 'Try again', backHome: 'Back to home',
      
       examNote: 'The official test format is not published by the authorities. These numbers are the commonly reported ones.',
-      certBtn: 'Download certificate', certDone: 'The certificate was downloaded.', startExam: 'Start mock exam', time: 'Time', examTimeLimit: 'Time limit: {min} minutes. The exam ends by itself when the time is up.', timeLeft: 'Time left', timeUp: 'Time is up. Your exam was marked with the answers you gave.', notAnswered: 'Not answered', newResultTitle: 'New assessment result', newResultText: 'New results from your supervisor: {n}', seeResult: 'See the result', newPill: 'New', review: 'Questions to review', allRight: 'Every answer was correct.',
+      certBtn: 'Download certificate', certDone: 'The certificate was downloaded.', book: 'Book a lesson', bookIntro: 'Ask your school for a driving lesson. The school confirms the exact time.', bookDate: 'Day', bookSlot: 'Time of day', bookNote: 'Note for the school (optional)', bookSend: 'Send request', bookSent: 'Your request was sent. The school will confirm the time.', bookClosed: 'The school takes no lessons on that day. Choose another day.', bookBadDate: 'Choose a day from tomorrow up to {n} days ahead.', bookTooMany: 'You already have 3 open requests. Wait for them, or cancel one.', bookDup: 'You already asked for that day and time.', bookWait: 'Booking opens once your school confirms your registration.', bookFail: 'Could not reach your school. Try again when you are online.', myBookings: 'My requests', noBookings: 'No requests yet.', bPending: 'Waiting', bConfirmed: 'Confirmed', bDeclined: 'Declined', bCancelled: 'Cancelled', bAt: 'Confirmed for {when}', bWith: 'Supervisor', bReply: 'School', bCancel: 'Cancel request', bCancelled2: 'The request was cancelled.', bTooLate: 'It is too late to cancel in the app. Please call your school.', bUpdated: 'Updated', startExam: 'Start mock exam', time: 'Time', examTimeLimit: 'Time limit: {min} minutes. The exam ends by itself when the time is up.', timeLeft: 'Time left', timeUp: 'Time is up. Your exam was marked with the answers you gave.', notAnswered: 'Not answered', newResultTitle: 'New assessment result', newResultText: 'New results from your supervisor: {n}', seeResult: 'See the result', newPill: 'New', review: 'Questions to review', allRight: 'Every answer was correct.',
       yourAnswer: 'Your answer', quit: 'Quit',
       lessonsIntro: 'Keep a record of your driving lessons.', date: 'Date', minutes: 'Minutes', instructor: 'Instructor',
       notes: 'Notes', add: 'Add lesson', del: 'Delete', totalHours: 'Total training', hours: 'h', min: 'min',
@@ -60,7 +61,7 @@
       rightAnswer: 'الإجابة الصحيحة', result: 'النتيجة', score: 'الدرجة', again: 'حاول مرة أخرى', backHome: 'العودة إلى الرئيسية',
      
       examNote: 'الجهات الرسمية لا تنشر صيغة الاختبار. هذه الأرقام هي المتداولة.',
-      certBtn: 'تحميل الشهادة', certDone: 'تم تنزيل الشهادة.', startExam: 'ابدأ الاختبار التجريبي', time: 'الوقت', examTimeLimit: 'الوقت المحدد: {min} دقيقة. ينتهي الاختبار تلقائياً عند انتهاء الوقت.', timeLeft: 'الوقت المتبقي', timeUp: 'انتهى الوقت. تم تصحيح اختبارك بالإجابات التي اخترتها.', notAnswered: 'لم تُجب', newResultTitle: 'نتيجة تقييم جديدة', newResultText: 'نتائج جديدة من المشرف: {n}', seeResult: 'اعرض النتيجة', newPill: 'جديد', review: 'أسئلة للمراجعة', allRight: 'جميع إجاباتك صحيحة.',
+      certBtn: 'تحميل الشهادة', certDone: 'تم تنزيل الشهادة.', book: 'احجز حصة', bookIntro: 'اطلب حصة قيادة من مدرستك. المدرسة تؤكد الوقت بالضبط.', bookDate: 'اليوم', bookSlot: 'الفترة', bookNote: 'ملاحظة للمدرسة (اختياري)', bookSend: 'إرسال الطلب', bookSent: 'تم إرسال طلبك. ستؤكد المدرسة الوقت.', bookClosed: 'المدرسة لا تعطي حصصاً في هذا اليوم. اختر يوماً آخر.', bookBadDate: 'اختر يوماً من الغد حتى {n} يوماً قادماً.', bookTooMany: 'لديك 3 طلبات مفتوحة. انتظر الرد أو ألغِ أحدها.', bookDup: 'طلبت هذا اليوم وهذه الفترة من قبل.', bookWait: 'يُفتح الحجز بعد أن تؤكد المدرسة تسجيلك.', bookFail: 'تعذر الوصول إلى مدرستك. حاول مرة أخرى عند الاتصال بالإنترنت.', myBookings: 'طلباتي', noBookings: 'لا توجد طلبات بعد.', bPending: 'بانتظار التأكيد', bConfirmed: 'مؤكد', bDeclined: 'مرفوض', bCancelled: 'ملغى', bAt: 'مؤكد في {when}', bWith: 'المشرف', bReply: 'المدرسة', bCancel: 'إلغاء الطلب', bCancelled2: 'تم إلغاء الطلب.', bTooLate: 'فات وقت الإلغاء من التطبيق. يرجى الاتصال بالمدرسة.', bUpdated: 'تحديث', startExam: 'ابدأ الاختبار التجريبي', time: 'الوقت', examTimeLimit: 'الوقت المحدد: {min} دقيقة. ينتهي الاختبار تلقائياً عند انتهاء الوقت.', timeLeft: 'الوقت المتبقي', timeUp: 'انتهى الوقت. تم تصحيح اختبارك بالإجابات التي اخترتها.', notAnswered: 'لم تُجب', newResultTitle: 'نتيجة تقييم جديدة', newResultText: 'نتائج جديدة من المشرف: {n}', seeResult: 'اعرض النتيجة', newPill: 'جديد', review: 'أسئلة للمراجعة', allRight: 'جميع إجاباتك صحيحة.',
       yourAnswer: 'إجابتك', quit: 'خروج',
       lessonsIntro: 'سجّل دروس القيادة التي أخذتها.', date: 'التاريخ', minutes: 'الدقائق', instructor: 'المدرب',
       notes: 'ملاحظات', add: 'أضف درساً', del: 'حذف', totalHours: 'إجمالي التدريب', hours: 'س', min: 'د',
@@ -100,7 +101,7 @@
   function L(obj) { return obj && (obj[S.lang] !== undefined ? obj[S.lang] : obj.en); }
 
   /* ---------- state ---------- */
-  function fresh() { return { lang: 'ar', stats: {}, exams: [], lessons: [], assessments: [], feedback: null, profile: null, unlock: '', server: null, seen: null, watched: [] }; }
+  function fresh() { return { lang: 'ar', stats: {}, exams: [], lessons: [], assessments: [], feedback: null, profile: null, unlock: '', server: null, seen: null, watched: [], bookings: [], bookSeen: {} }; }
   function load() {
     try {
       var s = JSON.parse(localStorage.getItem(KEY));
@@ -116,6 +117,8 @@
       if (typeof s.unlock === 'string') f.unlock = s.unlock;
       if (Array.isArray(s.seen)) f.seen = s.seen.map(String).slice(-1000);   // assessment results the learner has already looked at
       if (Array.isArray(s.watched)) f.watched = s.watched.map(String).slice(0, 200);   // training videos watched
+      if (Array.isArray(s.bookings)) f.bookings = s.bookings.slice(0, 50).map(cleanBooking);   // lesson requests, as the school last sent them
+      if (s.bookSeen && typeof s.bookSeen === 'object') Object.keys(s.bookSeen).slice(0, 100).forEach(function (k) { f.bookSeen[String(k)] = String(s.bookSeen[k]); });
       if (s.server && typeof s.server === 'object') f.server = { key: /^[a-f0-9]{64}$/.test(s.server.key) ? s.server.key : '', status: String(s.server.status || ''), dirty: !!s.server.dirty, at: String(s.server.at || '') };
       return f;
     } catch (e) { return fresh(); }
@@ -125,6 +128,19 @@
   // New results from the school server: ones the learner has not opened the Assessments tab to see yet.
   var freshIds = [];   // shown with a "New" label during this visit to the Assessments tab
   function unseen() { return SRV && S.seen ? S.assessments.filter(function (a) { return S.seen.indexOf(a.id) < 0; }) : []; }
+  // Lesson requests whose status changed since the learner last opened the Lessons tab (new requests do not count).
+  function cleanBooking(b) {
+    b = b && typeof b === 'object' ? b : {};
+    var o = {}; ['id', 'date', 'slot', 'note', 'status', 'confirmedDate', 'confirmedTime', 'supervisor', 'reply', 'updatedAt'].forEach(function (k) { o[k] = String(b[k] == null ? '' : b[k]).slice(0, 300); });
+    if (['Pending', 'Confirmed', 'Declined', 'Cancelled'].indexOf(o.status) < 0) o.status = 'Pending';   // runs from load(), before later vars are set
+    return o;
+  }
+  function bookChanged() { return SRV ? (S.bookings || []).filter(function (b) { var was = S.bookSeen[b.id]; return was && was !== b.status; }) : []; }
+  function markBookSeen() { var m = {}; (S.bookings || []).forEach(function (b) { m[b.id] = b.status; }); S.bookSeen = m; save(); }
+  function setBookings(list) {
+    S.bookings = list.slice(0, 50).map(cleanBooking);
+    S.bookings.forEach(function (b) { if (!S.bookSeen[b.id] && b.status === 'Pending') S.bookSeen[b.id] = b.status; });   // a new request is not news
+  }
   function markSeen() {
     unseen().forEach(function (a) { if (freshIds.indexOf(a.id) < 0) freshIds.push(a.id); });
     S.seen = S.assessments.map(function (a) { return a.id; }); save();
@@ -135,6 +151,7 @@
   var flash = null;     // one-time message {kind, text}
   var askReset = false; // erase-data confirmation is showing
   var supervisor = false; // supervisor mode: this visit only, ends when leaving the Assessments tab
+  var bookBusy = false, bookFresh = [];   // a booking request is being sent; requests marked "Updated" this visit
   var srvBusy = false, srvErr = false, lastSync = 0;   // talking to the school's server; the last try failed
 
   /* ---------- school server (only when CFG.serverUrl is set) ---------- */
@@ -178,6 +195,7 @@
           score: typeof a.score === 'number' && isFinite(a.score) ? a.score : null, notes: String(a.notes || '').slice(0, 300) };
       });
       if (!S.seen) S.seen = [];   // first time: every result counts as new
+      if (Array.isArray(r.bookings)) setBookings(r.bookings);
       srvErr = false;
     }).catch(function () {
       srvErr = true;
@@ -186,7 +204,9 @@
       srvBusy = false; save();
       var r = route();   // redraw only where it shows; elsewhere it could disturb typing
       if (r === 'assess') markSeen();
-      if (r === 'assess' || r === 'home' || !S.profile) render();
+      var typing = document.activeElement && document.activeElement.form;   // do not redraw a form being filled in
+      if (r === 'lessons' && !typing) { bookChanged().forEach(function (b) { if (bookFresh.indexOf(b.id) < 0) bookFresh.push(b.id); }); markBookSeen(); }
+      if (r === 'assess' || r === 'home' || !S.profile || (r === 'lessons' && !typing)) render();
     });
   }
   var fbRating = 0;     // rating being chosen on the feedback screen
@@ -279,8 +299,8 @@
         return '<option value="' + l.code + '" lang="' + l.code + '"' + (l.code === S.lang ? ' selected' : '') + '>' + l.name + '</option>';
       }).join('') + '</select></label></div></header>' +
       (!S.profile ? '' : '<nav class="tabs">' + tabs.map(function (x) {
-        var n = x[0] === 'assess' && route !== 'assess' ? unseen().length : 0;
-        return '<a href="#' + x[0] + '"' + (route === x[0] ? ' class="on" aria-current="page"' : '') + '>' + x[1] + (n ? ' <span class="dot" id="assessDot">' + n + '</span>' : '') + '</a>';
+        var n = x[0] === 'assess' && route !== 'assess' ? unseen().length : x[0] === 'lessons' && route !== 'lessons' ? bookChanged().length : 0;
+        return '<a href="#' + x[0] + '"' + (route === x[0] ? ' class="on" aria-current="page"' : '') + '>' + x[1] + (n ? ' <span class="dot" id="' + x[0] + 'Dot">' + n + '</span>' : '') + '</a>';
       }).join('') + '</nav>');
   }
   function footer() {
@@ -466,6 +486,47 @@
       '<button class="btn big" data-act="next"' + (it.picked === null ? ' disabled' : '') + '>' + (s.i === s.items.length - 1 ? t('finish') : t('next')) + '</button></div></section>';
   }
 
+  /* ---------- lesson booking (server mode) ---------- */
+  function dayPlus(n) { var d = new Date(); d = new Date(d.getTime() - d.getTimezoneOffset() * 60000 + n * 864e5); return d.toISOString().slice(0, 10); }
+  function weekday(date) { return new Date(date + 'T00:00:00Z').getUTCDay(); }
+  function closedDay(date) { return (CFG.bookingClosedDays || []).indexOf(weekday(date)) >= 0; }
+  function slotLabel(id) { var s = (CFG.bookingSlots || []).filter(function (x) { return x.id === id; })[0]; return s ? L(s.label) : id; }
+  function bookDay(b) { return b.status === 'Confirmed' && b.confirmedDate ? b.confirmedDate : b.date; }
+  function bookCard() {
+    var sv = S.server || {};
+    if (sv.status !== 'Approved') return '<section class="card" id="bookCard"><h2>' + t('book') + '</h2><p class="note" id="bookWait">' + t('bookWait') + '</p></section>';
+    var first = 1; while (closedDay(dayPlus(first))) first++;
+    var max = CFG.bookingMaxDays || 30;
+    var items = (S.bookings || []).slice().sort(function (a, b) { return bookDay(a) < bookDay(b) ? 1 : -1; }).map(function (b) {
+      var nw = bookFresh.indexOf(b.id) >= 0, canCancel = (b.status === 'Pending' || b.status === 'Confirmed') && bookDay(b) > todayStr();
+      var cls = b.status === 'Confirmed' ? 'ok' : b.status === 'Declined' ? 'no' : '';
+      return '<li data-bid="' + esc(b.id) + '"' + (nw ? ' class="fresh"' : '') + '><div><span>' + (nw ? '<span class="pill new">' + t('bUpdated') + '</span> ' : '') +
+        '<strong><bdi dir="ltr">' + esc(b.date) + '</bdi> · ' + esc(slotLabel(b.slot)) + '</strong> <span class="pill ' + cls + '">' + t('b' + b.status) + '</span></span>' +
+        (b.status === 'Confirmed' ? '<span class="bat">' + t('bAt').replace('{when}', '<bdi dir="ltr">' + esc(b.confirmedDate + ' ' + b.confirmedTime) + '</bdi>') + (b.supervisor ? ' · ' + t('bWith') + ': ' + esc(b.supervisor) : '') + '</span>' : '') +
+        (b.note ? '<span class="muted">' + esc(b.note) + '</span>' : '') +
+        (b.reply ? '<span class="note">' + t('bReply') + ': ' + esc(b.reply) + '</span>' : '') + '</div>' +
+        (canCancel ? '<button class="btn ghost" data-act="bookCancel" data-id="' + esc(b.id) + '"' + (bookBusy ? ' disabled' : '') + '>' + t('bCancel') + '</button>' : '') + '</li>';
+    }).join('');
+    return '<section class="card" id="bookCard"><h2>' + t('book') + '</h2><p class="muted">' + t('bookIntro') + '</p>' +
+      '<form id="bookForm" class="form" novalidate>' +
+      '<label>' + t('bookDate') + '<input id="bDate" type="date" name="date" min="' + dayPlus(1) + '" max="' + dayPlus(max) + '" value="' + dayPlus(first) + '" required></label>' +
+      '<label>' + t('bookSlot') + '<select id="bSlot" name="slot">' + (CFG.bookingSlots || []).map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(L(x.label)) + '</option>'; }).join('') + '</select></label>' +
+      '<label>' + t('bookNote') + '<input id="bNote" type="text" name="note" maxlength="200"></label>' +
+      '<button class="btn" type="submit"' + (bookBusy ? ' disabled' : '') + '>' + t('bookSend') + '</button></form>' +
+      '<h3>' + t('myBookings') + '</h3>' + (items ? '<ul class="list" id="bookList">' + items + '</ul>' : '<p class="muted" id="noBookings">' + t('noBookings') + '</p>') + '</section>';
+  }
+  var BOOK_ERR = { closed_day: 'bookClosed', too_many: 'bookTooMany', duplicate: 'bookDup', not_approved: 'bookWait', too_late: 'bTooLate' };
+  function bookSend(body, okText) {
+    if (bookBusy || !S.server || !S.server.key) return;
+    bookBusy = true; render();
+    body.key = S.server.key;
+    srvCall(body).then(function (r) {
+      if (r && r.ok && Array.isArray(r.bookings)) { setBookings(r.bookings); markBookSeen(); flash = { kind: 'ok', text: t(okText) }; return; }
+      var e = r && r.error;
+      if (e === 'not_approved' && S.server) S.server.status = 'New';
+      flash = { kind: 'no', text: e === 'invalid' && r.fields && r.fields[0] === 'date' ? t('bookBadDate').replace('{n}', CFG.bookingMaxDays || 30) : t(BOOK_ERR[e] || 'bookFail') };
+    }).catch(function () { flash = { kind: 'no', text: t('bookFail') }; }).then(function () { bookBusy = false; save(); if (route() === 'lessons') render(); });
+  }
   function viewLessons() {
     var total = S.lessons.reduce(function (a, l) { return a + l.minutes; }, 0);
     var today = new Date(); today = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -482,7 +543,7 @@
       '<label>' + t('instructor') + '<input type="text" name="instructor" maxlength="60"></label>' +
       '<label>' + t('notes') + '<textarea name="notes" maxlength="300" rows="2"></textarea></label>' +
       '<button class="btn" type="submit">' + t('add') + '</button></form>' +
-      (rows ? '<ul class="list" id="lessonList">' + rows + '</ul>' : '<p class="muted">' + t('noLessons') + '</p>') + '</section>';
+      (rows ? '<ul class="list" id="lessonList">' + rows + '</ul>' : '<p class="muted">' + t('noLessons') + '</p>') + '</section>' + (SRV ? bookCard() : '');
   }
 
   function fmtLen(n) { return Math.floor(n / 60) + ':' + ('0' + (n % 60)).slice(-2); }
@@ -537,8 +598,9 @@
     if (r !== 'assess') supervisor = false;
     freshIds = [];
     if (r === 'assess') markSeen();
+    if (r === 'lessons') { bookFresh = bookChanged().map(function (b) { return b.id; }); markBookSeen(); } else bookFresh = [];
     render();
-    if (r === 'assess') syncServer(false);
+    if (r === 'assess' || r === 'lessons') syncServer(false);
     window.scrollTo(0, 0);
   }
 
@@ -672,6 +734,7 @@
     },
     supExit: function () { supervisor = false; render(); },
     srvRefresh: function () { syncServer(false); render(); },
+    bookCancel: function (el) { bookSend({ action: 'cancelBooking', id: el.getAttribute('data-id') }, 'bCancelled2'); },
     delAssess: function (el) {
       if (!supervisor) return;
       var id = el.getAttribute('data-id');
@@ -733,6 +796,12 @@
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isInteger(minutes) || minutes < 1 || minutes > 600) { flash = { kind: 'no', text: t('badLesson') }; render(); return; }
       S.lessons.push({ id: String(Date.now()) + Math.floor(Math.random() * 1000), date: date, minutes: minutes, instructor: f.instructor.value.trim().slice(0, 60), notes: f.notes.value.trim().slice(0, 300) });
       save(); render();
+    } else if (f.id === 'bookForm') {
+      ev.preventDefault();
+      var bd = f.date.value, max = CFG.bookingMaxDays || 30;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(bd) || bd < dayPlus(1) || bd > dayPlus(max)) { flash = { kind: 'no', text: t('bookBadDate').replace('{n}', max) }; render(); return; }
+      if (closedDay(bd)) { flash = { kind: 'no', text: t('bookClosed') }; render(); return; }
+      bookSend({ action: 'book', date: bd, slot: f.slot.value, note: f.note.value.trim().slice(0, 200) }, 'bookSent');
     } else if (f.id === 'supForm') {
       ev.preventDefault();
       var sc = normCode(f.code.value);
