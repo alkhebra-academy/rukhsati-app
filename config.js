@@ -68,9 +68,7 @@ window.APP_CONFIG = {
   // feedback screen opens WhatsApp with the learner's feedback already written in.
   feedbackWhatsApp: '97471019152',   // Birkat branch
   // School branches shown on the home screen, each with call and WhatsApp buttons.
-  branches: [
-    { name: { en: 'Birkat Al Awamer branch', ar: 'فرع بركة العوامر' }, phone: '97471019152' }
-  ],
+  branches: [],
   // Price text shown on the upgrade screen, e.g. { en: 'QAR 25 one-time', ar: '25 ريال مرة واحدة' }.
   price: { en: '', ar: '' },
   // Access codes: SHA-256 hashes made by `node tools/make-codes.mjs`. Never put plain codes here.
