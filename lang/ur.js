@@ -3,6 +3,14 @@ window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.ur = {
   appName: 'رخصتی',
   ui: {
+    examTimeLimit: 'وقت کی حد: {min} منٹ۔ وقت ختم ہونے پر امتحان خود ختم ہو جائے گا۔',
+    timeLeft: 'باقی وقت',
+    timeUp: 'وقت ختم ہو گیا۔ آپ کے دیے گئے جوابات کے مطابق نتیجہ بنایا گیا۔',
+    notAnswered: 'جواب نہیں دیا',
+    newResultTitle: 'نیا تشخیصی نتیجہ',
+    newResultText: 'سپروائزر کی طرف سے نئے نتائج: {n}',
+    seeResult: 'نتیجہ دیکھیں',
+    newPill: 'نیا',
     progressLine: '{total} میں سے {done} سوالوں کے صحیح جواب دیے',
     examIntro: '{n} سوال، سب موضوعات میں سے ملے جلے۔ جواب آپ کو آخر میں نظر آئیں گے۔',
     passNeed: 'پاس ہونے کے لیے {score} صحیح جواب ضروری ہیں۔',

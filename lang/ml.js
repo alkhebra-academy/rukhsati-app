@@ -3,6 +3,14 @@ window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.ml = {
   appName: 'റുഖ്സതി',
   ui: {
+    examTimeLimit: 'സമയപരിധി: {min} മിനിറ്റ്. സമയം കഴിയുമ്പോൾ പരീക്ഷ സ്വയം അവസാനിക്കും.',
+    timeLeft: 'ബാക്കി സമയം',
+    timeUp: 'സമയം കഴിഞ്ഞു. നിങ്ങൾ നൽകിയ ഉത്തരങ്ങൾ വെച്ച് ഫലം കണക്കാക്കി.',
+    notAnswered: 'ഉത്തരം നൽകിയില്ല',
+    newResultTitle: 'പുതിയ വിലയിരുത്തൽ ഫലം',
+    newResultText: 'സൂപ്പർവൈസറിൽ നിന്നുള്ള പുതിയ ഫലങ്ങൾ: {n}',
+    seeResult: 'ഫലം കാണുക',
+    newPill: 'പുതിയത്',
     progressLine: '{total} ചോദ്യങ്ങളിൽ {done} എണ്ണത്തിന് ശരിയുത്തരം നൽകി',
     examIntro: 'എല്ലാ വിഷയങ്ങളിൽ നിന്നുമുള്ള {n} ചോദ്യങ്ങൾ. ഉത്തരങ്ങൾ അവസാനം കാണാം.',
     passNeed: 'പാസാകാൻ {score} ശരിയുത്തരം വേണം.',

@@ -3,6 +3,14 @@ window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.hi = {
   appName: 'रुख़सती',
   ui: {
+    examTimeLimit: 'समय सीमा: {min} मिनट। समय खत्म होने पर परीक्षा अपने आप खत्म हो जाएगी।',
+    timeLeft: 'बचा समय',
+    timeUp: 'समय खत्म हो गया। आपके दिए जवाबों से नतीजा बनाया गया।',
+    notAnswered: 'जवाब नहीं दिया',
+    newResultTitle: 'नया मूल्यांकन नतीजा',
+    newResultText: 'सुपरवाइज़र से नए नतीजे: {n}',
+    seeResult: 'नतीजा देखें',
+    newPill: 'नया',
     progressLine: '{total} में से {done} सवालों के सही जवाब दिए',
     examIntro: '{n} सवाल, सभी विषयों से मिले-जुले। जवाब आपको आख़िर में दिखेंगे।',
     passNeed: 'पास होने के लिए आपको {score} सही जवाब चाहिए।',
