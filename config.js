@@ -8,8 +8,9 @@ window.APP_CONFIG = {
   paywall: false,
   // Mock exam. Qatar does not officially publish the test format; 40 questions is widely
   // reported, and reported pass marks are 36 or 37. The stricter one is used.
-  examQuestions: 40,
-  passMark: 37,
+  // 35 questions, 31 correct answers to pass, as confirmed by the school for the real theory test.
+  examQuestions: 35,
+  passMark: 31,
   // Time limit for the mock exam, in minutes; the exam ends by itself when it runs out. 0: no limit.
   // 30 minutes, as confirmed by the school for the real theory test.
   examMinutes: 30,
