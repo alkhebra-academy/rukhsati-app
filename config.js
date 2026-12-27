@@ -10,6 +10,9 @@ window.APP_CONFIG = {
   // reported, and reported pass marks are 36 or 37. The stricter one is used.
   examQuestions: 40,
   passMark: 37,
+  // Time limit for the mock exam, in minutes; the exam ends by itself when it runs out. 0: no limit.
+  // The official limit is not published either; change it to match the real test at your school.
+  examMinutes: 40,
   // How many questions per category are free.
   freePerCategory: 4,
   // Where a learner buys an access code (a payment link, a WhatsApp link, your site).

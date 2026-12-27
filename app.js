@@ -30,7 +30,7 @@
       rightAnswer: 'Correct answer', result: 'Result', score: 'Score', again: 'Try again', backHome: 'Back to home',
      
       examNote: 'The official test format is not published by the authorities. These numbers are the commonly reported ones.',
-      startExam: 'Start mock exam', time: 'Time', review: 'Questions to review', allRight: 'Every answer was correct.',
+      startExam: 'Start mock exam', time: 'Time', examTimeLimit: 'Time limit: {min} minutes. The exam ends by itself when the time is up.', timeLeft: 'Time left', timeUp: 'Time is up. Your exam was marked with the answers you gave.', notAnswered: 'Not answered', newResultTitle: 'New assessment result', newResultText: 'New results from your supervisor: {n}', seeResult: 'See the result', newPill: 'New', review: 'Questions to review', allRight: 'Every answer was correct.',
       yourAnswer: 'Your answer', quit: 'Quit',
       lessonsIntro: 'Keep a record of your driving lessons.', date: 'Date', minutes: 'Minutes', instructor: 'Instructor',
       notes: 'Notes', add: 'Add lesson', del: 'Delete', totalHours: 'Total training', hours: 'h', min: 'min',
@@ -60,7 +60,7 @@
       rightAnswer: 'الإجابة الصحيحة', result: 'النتيجة', score: 'الدرجة', again: 'حاول مرة أخرى', backHome: 'العودة إلى الرئيسية',
      
       examNote: 'الجهات الرسمية لا تنشر صيغة الاختبار. هذه الأرقام هي المتداولة.',
-      startExam: 'ابدأ الاختبار التجريبي', time: 'الوقت', review: 'أسئلة للمراجعة', allRight: 'جميع إجاباتك صحيحة.',
+      startExam: 'ابدأ الاختبار التجريبي', time: 'الوقت', examTimeLimit: 'الوقت المحدد: {min} دقيقة. ينتهي الاختبار تلقائياً عند انتهاء الوقت.', timeLeft: 'الوقت المتبقي', timeUp: 'انتهى الوقت. تم تصحيح اختبارك بالإجابات التي اخترتها.', notAnswered: 'لم تُجب', newResultTitle: 'نتيجة تقييم جديدة', newResultText: 'نتائج جديدة من المشرف: {n}', seeResult: 'اعرض النتيجة', newPill: 'جديد', review: 'أسئلة للمراجعة', allRight: 'جميع إجاباتك صحيحة.',
       yourAnswer: 'إجابتك', quit: 'خروج',
       lessonsIntro: 'سجّل دروس القيادة التي أخذتها.', date: 'التاريخ', minutes: 'الدقائق', instructor: 'المدرب',
       notes: 'ملاحظات', add: 'أضف درساً', del: 'حذف', totalHours: 'إجمالي التدريب', hours: 'س', min: 'د',
@@ -100,7 +100,7 @@
   function L(obj) { return obj && (obj[S.lang] !== undefined ? obj[S.lang] : obj.en); }
 
   /* ---------- state ---------- */
-  function fresh() { return { lang: 'ar', stats: {}, exams: [], lessons: [], assessments: [], feedback: null, profile: null, unlock: '', server: null }; }
+  function fresh() { return { lang: 'ar', stats: {}, exams: [], lessons: [], assessments: [], feedback: null, profile: null, unlock: '', server: null, seen: null }; }
   function load() {
     try {
       var s = JSON.parse(localStorage.getItem(KEY));
@@ -114,19 +114,27 @@
       if (s.profile && typeof s.profile === 'object' && s.profile.name && s.profile.regNo) f.profile = { name: String(s.profile.name), phone: String(s.profile.phone || ''), email: String(s.profile.email || ''), regNo: String(s.profile.regNo) };
       if (s.feedback && typeof s.feedback === 'object') f.feedback = { rating: Number(s.feedback.rating) || 0, text: String(s.feedback.text || '') };
       if (typeof s.unlock === 'string') f.unlock = s.unlock;
+      if (Array.isArray(s.seen)) f.seen = s.seen.map(String).slice(-1000);   // assessment results the learner has already looked at
       if (s.server && typeof s.server === 'object') f.server = { key: /^[a-f0-9]{64}$/.test(s.server.key) ? s.server.key : '', status: String(s.server.status || ''), dirty: !!s.server.dirty, at: String(s.server.at || '') };
       return f;
     } catch (e) { return fresh(); }
   }
   var S = load();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage unavailable: app still works for this visit */ } }
+  // New results from the school server: ones the learner has not opened the Assessments tab to see yet.
+  var freshIds = [];   // shown with a "New" label during this visit to the Assessments tab
+  function unseen() { return SRV && S.seen ? S.assessments.filter(function (a) { return S.seen.indexOf(a.id) < 0; }) : []; }
+  function markSeen() {
+    unseen().forEach(function (a) { if (freshIds.indexOf(a.id) < 0) freshIds.push(a.id); });
+    S.seen = S.assessments.map(function (a) { return a.id; }); save();
+  }
 
   var session = null;   // active quiz or exam
   var timer = null;
   var flash = null;     // one-time message {kind, text}
   var askReset = false; // erase-data confirmation is showing
   var supervisor = false; // supervisor mode: this visit only, ends when leaving the Assessments tab
-  var srvBusy = false, srvErr = false;   // talking to the school's server; the last try failed
+  var srvBusy = false, srvErr = false, lastSync = 0;   // talking to the school's server; the last try failed
 
   /* ---------- school server (only when CFG.serverUrl is set) ---------- */
   function srvCall(body) {
@@ -160,7 +168,7 @@
     if (!SRV || !S.profile || srvBusy) return;
     if (!S.server) S.server = { key: '', status: '', dirty: true, at: '' };
     if (detailsChanged) S.server.dirty = true;
-    srvBusy = true; save();
+    srvBusy = true; lastSync = Date.now(); save();
     sendDetails(false).then(function () { return results(false); }).then(function (r) {
       if (!r || !r.ok || !Array.isArray(r.assessments)) throw new Error((r && r.error) || 'server');
       S.server.status = r.status; S.server.at = new Date().toISOString();
@@ -168,6 +176,7 @@
         return { id: String(a.id), date: String(a.date), supervisor: String(a.supervisor || ''), pass: a.pass === true,
           score: typeof a.score === 'number' && isFinite(a.score) ? a.score : null, notes: String(a.notes || '').slice(0, 300) };
       });
+      if (!S.seen) S.seen = [];   // first time: every result counts as new
       srvErr = false;
     }).catch(function () {
       srvErr = true;
@@ -175,6 +184,7 @@
     }).then(function () {
       srvBusy = false; save();
       var r = route();   // redraw only where it shows; elsewhere it could disturb typing
+      if (r === 'assess') markSeen();
       if (r === 'assess' || r === 'home' || !S.profile) render();
     });
   }
@@ -254,7 +264,7 @@
     session = { mode: 'quiz', source: source, items: makeItems(shuffle(pool).slice(0, QUIZ_LEN)), i: 0, done: false };
   }
   function startExam() {
-    session = { mode: 'exam', items: makeItems(shuffle(QS).slice(0, CFG.examQuestions)), i: 0, done: false, t0: Date.now(), secs: 0 };
+    session = { mode: 'exam', items: makeItems(shuffle(QS).slice(0, CFG.examQuestions)), i: 0, done: false, t0: Date.now(), secs: 0, limit: Math.max(0, Math.round(Number(CFG.examMinutes) * 60)) || 0 };
   }
   function scoreOf(s) { return s.items.filter(function (it) { return it.picked !== null && it.order[it.picked] === 0; }).length; }
   function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
@@ -268,7 +278,8 @@
         return '<option value="' + l.code + '" lang="' + l.code + '"' + (l.code === S.lang ? ' selected' : '') + '>' + l.name + '</option>';
       }).join('') + '</select></label></div></header>' +
       (!S.profile ? '' : '<nav class="tabs">' + tabs.map(function (x) {
-        return '<a href="#' + x[0] + '"' + (route === x[0] ? ' class="on" aria-current="page"' : '') + '>' + x[1] + '</a>';
+        var n = x[0] === 'assess' && route !== 'assess' ? unseen().length : 0;
+        return '<a href="#' + x[0] + '"' + (route === x[0] ? ' class="on" aria-current="page"' : '') + '>' + x[1] + (n ? ' <span class="dot" id="assessDot">' + n + '</span>' : '') + '</a>';
       }).join('') + '</nav>');
   }
   function footer() {
@@ -292,13 +303,17 @@
     var done = masteredCount(), pct = Math.round(done / QS.length * 100);
     return '<section class="hero"><span class="school">' + esc(L(CFG.school)) + '</span><h1>' + esc(L(CFG.appName)) + '</h1><p>' + t('tagline') + '</p>' +
       '<p class="who" id="whoami">' + t('welcome') + ' ' + learnerLine() + ' · <a href="#profile">' + t('editProf') + '</a></p>' +
-      '<a class="btn big" href="#practice">' + t('practice') + '</a></section>' +
+      '<a class="btn big" href="#practice">' + t('practice') + '</a></section>' + newResultCard() +
       '<section class="card"><h2>' + t('progress') + '</h2>' +
       '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>' +
       '<p>' + t('progressLine').replace('{done}', '<strong id="mastered">' + done + '</strong>').replace('{total}', QS.length) + '</p></section>' +
       '<section class="card"><h2>' + t('lastExam') + '</h2>' + (last
         ? '<p><span class="pill ' + (last.pass ? 'ok' : 'no') + '">' + (last.pass ? t('passed') : t('failed')) + '</span> ' + frac(last.score, last.total) + ' · ' + esc(last.date) + '</p>'
         : '<p class="muted">' + t('noExam') + '</p>') + '</section>' + lastAssessCard();
+  }
+  function newResultCard() {
+    var n = unseen().length;
+    return n ? '<section class="card alert" id="newResult"><h2>' + t('newResultTitle') + '</h2><p>' + t('newResultText').replace('{n}', '<strong>' + n + '</strong>') + '</p><a class="btn" href="#assess">' + t('seeResult') + '</a></section>' : '';
   }
   function sortedAssess() { return S.assessments.slice().sort(function (a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : (a.id < b.id ? 1 : -1)); }); }
   function assessLine(a) {
@@ -324,7 +339,8 @@
     if (SRV) {
       var ok = S.assessments.filter(function (a) { return a.pass; }).length;
       var items = sortedAssess().map(function (a) {
-        return '<li><div><span>' + assessLine(a) + '</span><span class="muted">' + t('supervisor') + ': ' + esc(a.supervisor) + '</span>' +
+        var nw = freshIds.indexOf(a.id) >= 0;
+        return '<li' + (nw ? ' class="fresh"' : '') + '><div><span>' + (nw ? '<span class="pill new">' + t('newPill') + '</span> ' : '') + assessLine(a) + '</span><span class="muted">' + t('supervisor') + ': ' + esc(a.supervisor) + '</span>' +
           (a.notes ? '<span class="note">' + esc(a.notes) + '</span>' : '') + '</div></li>';
       }).join('');
       return '<section class="card"><h2>' + t('assess') + '</h2><p class="muted">' + t('assessIntroSrv') + '</p>' + srvStatus() +
@@ -426,7 +442,7 @@
     var s = session;
     if (!s || s.mode !== 'exam') {
       return '<section class="card"><h2>' + t('exam') + '</h2><p>' + t('examIntro').replace('{n}', CFG.examQuestions) + '</p>' +
-        '<p>' + t('passNeed').replace('{score}', '<strong>' + frac(CFG.passMark, CFG.examQuestions) + '</strong>') + '</p><p class="muted">' + t('examNote') + '</p>' +
+        '<p>' + t('passNeed').replace('{score}', '<strong>' + frac(CFG.passMark, CFG.examQuestions) + '</strong>') + '</p>' + (CFG.examMinutes > 0 ? '<p id="examLimit">' + t('examTimeLimit').replace('{min}', '<strong>' + CFG.examMinutes + '</strong>') + '</p>' : '') + '<p class="muted">' + t('examNote') + '</p>' +
         '<button class="btn big" data-act="exam">' + t('startExam') + '</button></section>';
     }
     if (s.done) {
@@ -435,14 +451,14 @@
       var rev = wrong.length ? '<h3>' + t('review') + '</h3><ol class="review">' + wrong.map(function (it) {
         var q = byId(it.id);
         return '<li>' + (q.img ? '<div class="sign small">' + SIGNS[q.img] + '</div>' : '') + '<p><strong>' + esc(L(q.q)) + '</strong></p>' +
-          '<p class="no-t">' + t('yourAnswer') + ': ' + esc(L(q.o)[it.order[it.picked]]) + '</p><p class="ok-t">' + t('rightAnswer') + ': ' + esc(L(q.o)[0]) + '</p>' + (q.e ? '<p class="why">' + esc(L(q.e)) + '</p>' : '') + '</li>';
+          '<p class="no-t">' + t('yourAnswer') + ': ' + (it.picked === null ? t('notAnswered') : esc(L(q.o)[it.order[it.picked]])) + '</p><p class="ok-t">' + t('rightAnswer') + ': ' + esc(L(q.o)[0]) + '</p>' + (q.e ? '<p class="why">' + esc(L(q.e)) + '</p>' : '') + '</li>';
       }).join('') + '</ol>' : '<p>' + t('allRight') + '</p>';
       return '<section class="card"><div class="center"><h2>' + t('result') + '</h2><p><span class="pill ' + (pass ? 'ok' : 'no') + '" id="examVerdict">' + (pass ? t('passed') : t('failed')) + '</span></p>' +
-        '<p class="score" id="score">' + frac(sc, s.items.length) + '</p><p class="muted">' + t('time') + ' ' + fmtTime(s.secs) + '</p>' +
+        (s.timeUp ? '<p class="msg no" id="timeUp">' + t('timeUp') + '</p>' : '') + '<p class="score" id="score">' + frac(sc, s.items.length) + '</p><p class="muted">' + t('time') + ' ' + fmtTime(s.secs) + '</p>' +
         '<button class="btn" data-act="exam">' + t('again') + '</button> <a class="btn ghost" href="#home">' + t('backHome') + '</a></div>' + rev + '</section>';
     }
     var it = s.items[s.i];
-    return '<section class="card"><p class="muted row"><span>' + t('question') + ' ' + frac(s.i + 1, s.items.length) + '</span><span>' + t('time') + ' <b id="clock">' + fmtTime(s.secs) + '</b></span></p>' +
+    return '<section class="card"><p class="muted row"><span>' + t('question') + ' ' + frac(s.i + 1, s.items.length) + '</span>' + (s.limit ? '<span>' + t('timeLeft') + ' <b id="clock"' + (s.limit - s.secs <= 300 ? ' class="low"' : '') + '>' + fmtTime(Math.max(0, s.limit - s.secs)) + '</b></span>' : '<span>' + t('time') + ' <b id="clock">' + fmtTime(s.secs) + '</b></span>') + '</p>' +
       questionHtml(it, false) +
       '<div class="row"><button class="btn ghost" data-act="quit">' + t('quit') + '</button>' +
       '<button class="btn big" data-act="next"' + (it.picked === null ? ' disabled' : '') + '>' + (s.i === s.items.length - 1 ? t('finish') : t('next')) + '</button></div></section>';
@@ -498,6 +514,8 @@
     if (session && ((session.mode === 'quiz' && r !== 'quiz') || (session.mode === 'exam' && r !== 'exam'))) { session = null; stopTimer(); }
     askReset = false;
     if (r !== 'assess') supervisor = false;
+    freshIds = [];
+    if (r === 'assess') markSeen();
     render();
     if (r === 'assess') syncServer(false);
     window.scrollTo(0, 0);
@@ -508,6 +526,7 @@
     var s = session;
     stopTimer();
     s.secs = Math.round((Date.now() - s.t0) / 1000);
+    if (s.limit) s.secs = Math.min(s.secs, s.limit);
     s.done = true;
     s.items.forEach(function (it) { record(it.id, it.order[it.picked] === 0); });
     var sc = scoreOf(s);
@@ -539,7 +558,12 @@
       timer = setInterval(function () {
         if (!session || session.mode !== 'exam' || session.done) { stopTimer(); return; }
         session.secs = Math.round((Date.now() - session.t0) / 1000);
-        var c = document.getElementById('clock'); if (c) c.textContent = fmtTime(session.secs);
+        if (session.limit && session.secs >= session.limit) {   // time is up: mark the exam with the answers given
+          session.timeUp = true; finishExam(); render(); window.scrollTo(0, 0); return;
+        }
+        var c = document.getElementById('clock');
+        if (c && session.limit) { c.textContent = fmtTime(session.limit - session.secs); if (session.limit - session.secs <= 300) c.className = 'low'; }
+        else if (c) c.textContent = fmtTime(session.secs);
       }, 1000);
     },
     quit: function () { session = null; stopTimer(); render(); },
@@ -667,6 +691,10 @@
     var sel = document.getElementById('langSel'); if (sel) sel.focus();
   });
   window.addEventListener('hashchange', onRoute);
+  // Coming back to the app checks for new results, at most every 5 minutes (not during an exam).
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && Date.now() - lastSync > 300000 && !(session && !session.done)) syncServer(false);
+  });
 
   render();
   syncServer(false);

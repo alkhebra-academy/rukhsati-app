@@ -71,3 +71,7 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding-top:8px}
 .langpick select{font:inherit;font-weight:600;color:var(--brand);background:var(--card);border:1px solid var(--line);border-radius:10px;height:44px;padding:0 10px;max-width:9.5rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .review .why{color:var(--muted);font-size:.92rem}
+.dot{display:inline-block;min-width:1.35em;padding:0 .35em;border-radius:999px;background:#d93025;color:#fff;font-size:.78rem;font-weight:700;line-height:1.35em;text-align:center;vertical-align:middle}
+.card.alert{border:2px solid var(--gold);background:linear-gradient(0deg,rgba(250,171,68,.12),rgba(250,171,68,.12)),var(--card)}
+.pill.new{background:var(--gold);color:#1c1c1c}.list li.fresh{background:rgba(250,171,68,.12);border-radius:10px}
+#clock.low{color:var(--no)}
