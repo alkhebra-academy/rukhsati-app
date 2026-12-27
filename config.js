@@ -32,6 +32,7 @@ window.APP_CONFIG = {
     { id: 'vehicle-control', group: 'lessons', secs: 113, title: { en: 'The system of vehicle control', ar: 'نظام التحكم في السيارة' } },
     { id: 'uphill-manual', group: 'lessons', secs: 86, title: { en: 'Moving off uphill: manual', ar: 'الانطلاق على منحدر صاعد: عادي (يدوي)' } },
     { id: 'major-to-minor', group: 'lessons', secs: 98, title: { en: 'Turning from a major road into a minor road', ar: 'الانعطاف من طريق رئيسي إلى طريق فرعي' } },
+    { id: 'minor-to-major', group: 'lessons', secs: 97, title: { en: 'Turning from a minor road into a major road', ar: 'الانعطاف من طريق فرعي إلى طريق رئيسي' } },
     { id: 'emergency-stop', group: 'lessons', secs: 74, title: { en: 'The emergency stop', ar: 'التوقف الاضطراري' } },
     { id: 'crossroads', group: 'lessons', secs: 111, title: { en: 'Crossroads', ar: 'التقاطعات' } },
     { id: 'staggered-crossroads', group: 'lessons', secs: 79, title: { en: 'Staggered crossroads', ar: 'التقاطعات المتعرجة' } },
@@ -65,7 +66,12 @@ window.APP_CONFIG = {
   feedbackUrl: '',
   // The school's WhatsApp number, with the country code and no "+" or spaces. When set, the
   // feedback screen opens WhatsApp with the learner's feedback already written in.
-  feedbackWhatsApp: '97470396840',
+  feedbackWhatsApp: '97471019152',   // Birkat branch
+  // School branches shown on the home screen, each with call and WhatsApp buttons.
+  branches: [
+    { name: { en: 'Birkat Al Awamer branch', ar: 'فرع بركة العوامر' }, phone: '97471019152' },
+    { name: { en: 'Ain Khaled branch', ar: 'فرع عين خالد' }, phone: '97430395188' }
+  ],
   // Price text shown on the upgrade screen, e.g. { en: 'QAR 25 one-time', ar: '25 ريال مرة واحدة' }.
   price: { en: '', ar: '' },
   // Access codes: SHA-256 hashes made by `node tools/make-codes.mjs`. Never put plain codes here.

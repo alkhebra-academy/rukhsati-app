@@ -36,6 +36,7 @@ window.LANG_PACKS.tl = {
     videosIntro: 'Mga training video mula sa paaralan. Panoorin ang mga ito nang sunod-sunod. Kailangan ng internet para mapanood ang mga ito.',
     watched: 'Napanood na',
     vidCount: '{done} sa {total} ang napanood na',
+    contact: 'Makipag-ugnayan sa paaralan', call: 'Tumawag', chat: 'WhatsApp',
     vidOffline: 'Offline ka. Kailangan ng internet para sa mga video.',
     certBtn: 'I-download ang sertipiko',
     certDone: 'Na-download na ang sertipiko.',

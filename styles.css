@@ -85,3 +85,4 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding-top:8px}
 .vid p{margin:8px 0 0}
 .vgroup{margin:22px 4px 10px;font-size:1.15rem;color:var(--gold)}
 #bookCard h3{font-size:1rem;margin:18px 0 4px}#bookCard .bat{font-weight:700;color:var(--ok)}#bookCard .list li .pill{font-size:.8rem;padding:1px 10px}
+.branches{list-style:none;margin:0;padding:0}.branches li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 0;border-top:1px solid var(--line)}.branches li:first-child{border-top:0}.branches .row{margin-inline-start:auto;display:flex;gap:6px}.btn.small{padding:6px 14px;font-size:.9em}
