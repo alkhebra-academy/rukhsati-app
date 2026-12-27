@@ -32,7 +32,7 @@ window.APP_CONFIG = {
     { id: 'vehicle-control', group: 'lessons', secs: 113, title: { en: 'The system of vehicle control', ar: 'نظام التحكم في السيارة' } },
     { id: 'uphill-manual', group: 'lessons', secs: 86, title: { en: 'Moving off uphill: manual', ar: 'الانطلاق على منحدر صاعد: عادي (يدوي)' } },
     { id: 'major-to-minor', group: 'lessons', secs: 98, title: { en: 'Turning from a major road into a minor road', ar: 'الانعطاف من طريق رئيسي إلى طريق فرعي' } },
-    { id: 'minor-to-major', group: 'lessons', secs: 97, title: { en: 'Turning from a minor road into a major road', ar: 'الانعطاف من طريق فرعي إلى طريق رئيسي' } },
+    { id: 'minor-to-major', group: 'lessons', secs: 93, arabic: true, title: { en: 'Turning from a minor road into a major road', ar: 'الانعطاف من طريق فرعي إلى طريق رئيسي' } },
     { id: 'emergency-stop', group: 'lessons', secs: 74, title: { en: 'The emergency stop', ar: 'التوقف الاضطراري' } },
     { id: 'crossroads', group: 'lessons', secs: 111, title: { en: 'Crossroads', ar: 'التقاطعات' } },
     { id: 'staggered-crossroads', group: 'lessons', secs: 79, title: { en: 'Staggered crossroads', ar: 'التقاطعات المتعرجة' } },

@@ -568,9 +568,12 @@
         if (!list.length) return '';
         return '<h2 class="vgroup">' + t(g[1]) + '</h2><ol class="videos" data-group="' + g[0] + '">' + list.map(function (v, i) {
           var w = seen.indexOf(v.id) >= 0;
+          // A video with an Arabic version (file <id>-ar.mp4) plays it when the app is in Arabic; a button switches.
+          var ar = v.arabic && S.lang === 'ar', src = 'videos/' + v.id + (ar ? '-ar' : '') + '.mp4', alt = 'videos/' + v.id + (ar ? '' : '-ar') + '.mp4';
           return '<li class="card vid' + (w ? ' seen' : '') + '" data-vid="' + esc(v.id) + '"><h3><span class="num">' + (i + 1) + '</span><bdi>' + esc(L(v.title)) + '</bdi></h3>' +
-            '<video controls playsinline preload="none" poster="videos/' + esc(v.id) + '.jpg" src="videos/' + esc(v.id) + '.mp4"></video>' +
-            '<p class="muted"><bdi>' + fmtLen(v.secs) + '</bdi>' + (w ? ' · <span class="pill ok">' + t('watched') + '</span>' : '') + '</p></li>';
+            '<video controls playsinline preload="none" poster="videos/' + esc(v.id) + '.jpg" src="' + esc(src) + '"></video>' +
+            '<p class="muted"><bdi>' + fmtLen(v.secs) + '</bdi>' + (w ? ' · <span class="pill ok">' + t('watched') + '</span>' : '') +
+            (v.arabic ? ' · <button class="link" data-act="vidAlt" data-src="' + esc(alt) + '" data-other="' + esc(src) + '" lang="' + (ar ? 'en' : 'ar') + '">' + (ar ? 'Watch in English' : 'شاهد بالعربية') + '</button>' : '') + '</p></li>';
         }).join('') + '</ol>';
       }).join('');
   }
@@ -691,6 +694,12 @@
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
         el.disabled = false; var m = document.getElementById('certMsg'); if (m) m.hidden = false;
       });
+    },
+    vidAlt: function (el) {
+      var v = el.closest('.vid').querySelector('video'), to = el.getAttribute('data-src'), from = el.getAttribute('data-other');
+      v.pause(); v.src = to; v.play().catch(function () {});
+      el.setAttribute('data-src', from); el.setAttribute('data-other', to);
+      var toAr = /-ar\.mp4$/.test(to); el.textContent = toAr ? 'Watch in English' : 'شاهد بالعربية'; el.lang = toAr ? 'en' : 'ar';
     },
     reset: function () { askReset = true; render(); },
     resetNo: function () { askReset = false; render(); },
