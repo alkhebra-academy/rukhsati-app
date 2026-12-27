@@ -11,8 +11,8 @@ window.APP_CONFIG = {
   examQuestions: 40,
   passMark: 37,
   // Time limit for the mock exam, in minutes; the exam ends by itself when it runs out. 0: no limit.
-  // The official limit is not published either; change it to match the real test at your school.
-  examMinutes: 40,
+  // 30 minutes, as confirmed by the school for the real theory test.
+  examMinutes: 30,
   // Training videos, in the order learners should watch them, in three groups: school (the school), lessons (driving lessons) and rules (the 11 priority rules). Each file is videos/<id>.mp4 with a picture videos/<id>.jpg.
   // Videos need the internet; they are not saved for offline use.
   videos: [
